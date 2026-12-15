@@ -1,0 +1,126 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 7451 >>
+stream
+0.08 0.20 0.34 rg BT /F2 15 Tf 55 748.00 Td (NAVISENSE MEMBER 4 - MODEL DEVELOPMENT AND EVALUATION) Tj ET
+0.77 0.83 0.87 RG 0.7 w 55 726.00 m 557 726.00 l S
+0.25 0.31 0.38 rg BT /F1 9 Tf 55 716.00 Td (Status date: 2026-12-12) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 700.00 Td (EXECUTIVE SUMMARY) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 679.00 Td (The requested hackathon fine-tuning run completed: Qwen3.5-4B 4-bit MLX-VLM LoRA SFT, 200 iterations. The) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 668.50 Td (110-case adapter inference pass completed with 84 valid structured outputs on the first pass. Label-free) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 658.00 Td (retries recovered 21 cases, resulting in 105/110 valid responses \(95.45% coverage\); five remain invalid.) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 647.50 Td (On valid outputs, exact normalized fault-label agreement was 0/105 and severity agreement was 2/96) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 637.00 Td (\(2.08%\). These are strict string-match metrics, not semantic engineering judgments. They are worse than) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 626.50 Td (the baseline's 6/110 fault exact matches \(5.45%\) and 20/100 severity exact matches \(20.00%\). The) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 616.00 Td (fine-tuned adapter did not improve these benchmark scores and should not replace the baseline.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 605.50 Td (DATA AND SPLIT) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 584.50 Td (Source datasets are synthetic. The curated 260-row training export was split by coarse machinery family) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 574.00 Td (because explicit asset provenance identifiers were unavailable: 209 training and 51 validation examples,) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 563.50 Td (seed 42. Alternate CSV/JSONL exports were audited as related exports rather than independent records. The) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 553.00 Td (untouched 110-case test file was separated into label-free inputs and private expected labels. Test) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 542.50 Td (inputs and labels were not loaded in adapter training or inference. The same test set was evaluated for) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 532.00 Td (the baseline before fine-tuning, so the later adapter comparison is post hoc and is not an independent) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 521.50 Td (blind estimate of development performance.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 511.00 Td (FINE-TUNING RUN) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 490.00 Td (Base model: mlx-community/Qwen3.5-4B-MLX-4bit; 4-bit Apple Silicon model. Training used MLX-VLM LoRA SFT,) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 479.50 Td (rank 8, alpha 16, batch size 1, gradient accumulation 4, learning rate 1e-5, maximum sequence length) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 469.00 Td (1024, seed 42, and 200 iterations. The train/validation target JSON was mechanically structured from the) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 458.50 Td (supplied synthetic output narratives. These targets were not human-reviewed. The source set contained no) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 448.00 Td (severity labels, so the generated severity targets were all undetermined. Final reported training loss) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 437.50 Td (was 0.11617; validation loss decreased from 2.6956 at the first validation point to 0.12147 at the final) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 427.00 Td (point, with final validation token accuracy 0.96740. These language-model loss metrics measure next-token) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 416.50 Td (fit to the generated targets, not diagnostic accuracy. Adapter and checkpoints are in) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 406.00 Td (checkpoints/qwen3.5-4b-mlx-lora; the exact command, settings, and full log are in) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 395.50 Td (reports/mlx_lora_run.json and reports/mlx_lora_training.log.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 385.00 Td (BLIND INFERENCE) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 364.00 Td (Adapter inference used only test_id, input_sensor_data, and question from prepared/test_inputs_blind.csv.) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 353.50 Td (Expected answers, fault labels, severity labels, and evaluation criteria were not loaded into the model) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 343.00 Td (process. Temperature was 0. The inference JSON allowlist and zero-token reasoning budget were used to) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 332.50 Td (produce structured responses. The initial pass yielded 84/110 valid JSON responses. Retries were run only) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 322.00 Td (on malformed IDs, with concise output constraints and a final higher-token pass; they recovered 21 and) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 311.50 Td (left 5 malformed. The final file contains a row for all 110 test IDs. Metadata is in) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 301.00 Td (reports/inference_lora_run.json and the retry run metadata files.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 290.50 Td (BASELINE RESULTS) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 269.50 Td (Structured response coverage: 110/110 \(100%\). Fault exact normalized accuracy 5.45%; macro F1 0.0017;) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 259.00 Td (weighted F1 0.0067 \(n=110\). Case-level exact-mismatch proxies: 18 false-positive cases and 92) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 248.50 Td (false-negative cases. Severity exact normalized accuracy 20.00%; macro F1 0.1543; weighted F1 0.1881) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 238.00 Td (\(n=100\); 10 compound-severity cases excluded. These string metrics can label semantically plausible) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 227.50 Td (paraphrases as errors and are not human-adjudicated.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 217.00 Td (FINE-TUNED ADAPTER RESULTS) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 196.00 Td (Structured response coverage: 105/110 \(95.45%\); five outputs remained invalid after targeted retries.) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 185.50 Td (Fault exact normalized accuracy, precision, recall, and F1 were all 0.00% among 105 valid outputs) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 175.00 Td (\(n=105\). Severity exact normalized accuracy was 2.08%, macro F1 0.0068, weighted F1 0.0009 \(n=96\); nine) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 164.50 Td (compound-severity rows were excluded. All 105 valid responses returned severity `undetermined`,) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 154.00 Td (consistent with the lack of source severity labels and showing that the adapter did not learn a usable) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 143.50 Td (severity classifier. Case-level exact-mismatch proxies were 83 false-positive and 93 false-negative cases) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 133.00 Td (among valid outputs. Five failed outputs are excluded from task metrics; coverage must be considered) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 122.50 Td (alongside these scores. See evaluation_metrics_lora.csv, confusion_matrix_lora.png, error_cases_lora.csv,) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 112.00 Td (and predictions_110_lora.csv.) Tj ET
+0.45 0.50 0.55 rg BT /F1 8 Tf 55 34 Td (NAVISENSE model evaluation  |  Page 1 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3375 >>
+stream
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 748.00 Td (COMPARISON AND INTERPRETATION) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 727.00 Td (The adapter's exact-label scores are lower than the baseline on both tasks, and its valid-output coverage) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 716.50 Td (is lower. It is not suitable for use as a machinery fault classifier based on this result. The 200-step) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 706.00 Td (run learned to reproduce mechanically structured narrative targets, while those target phrases did not) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 695.50 Td (align with the test label taxonomy under exact matching. Severity learning was especially unsupported) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 685.00 Td (because the training source had no severity labels. Semantic human review could revise the apparent fault) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 674.50 Td (mismatch count, but it cannot turn this evaluation into independent engineering validation.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 664.00 Td (HUMAN REVIEW AND ENGINEERING VALIDATION) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 643.00 Td (Human-reviewed response quality: 0 cases. No marine-engineer or OEM review was completed. Human review is) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 632.50 Td (still needed for evidence grounding, fault equivalence, severity, safe actions, and the five malformed) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 622.00 Td (outputs \(T019, T039, T061, T072, T075\). Sensor ranges, trip points, fault signatures, and recommended) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 611.50 Td (actions require validation against OEM documentation and approved shipboard procedures.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 601.00 Td (LIMITATIONS) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 580.00 Td (All provided datasets are synthetic and do not represent measured fleet performance. The training set has) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 569.50 Td (only 260 related examples, with 209 used for optimization and 51 for validation. Grouping used coarse) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 559.00 Td (subsystem families rather than verified asset provenance. Fine-tuning targets were mechanically generated) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 548.50 Td (and unaudited. The validation set is small and shares the same synthetic source process. The held-out) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 538.00 Td (test set was already inspected in the baseline evaluation, making this later comparison post hoc. Metrics) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 527.50 Td (are exact-string proxies, not semantic or operational safety scores. No evidence here establishes) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 517.00 Td (engineering correctness, fleet generalization, or safe deployment. The baseline had better exact-match) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 506.50 Td (scores, but it too remains unvalidated.) Tj ET
+0.08 0.31 0.47 rg BT /F2 10 Tf 55 496.00 Td (MODEL CARD) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 475.00 Td (Qwen3.5-4B model family: https://huggingface.co/Qwen/Qwen3.5-4B MLX 4-bit base checkpoint:) Tj ET
+0.10 0.13 0.17 rg BT /F1 8.5 Tf 55 464.50 Td (https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) Tj ET
+0.45 0.50 0.55 rg BT /F1 8 Tf 55 34 Td (NAVISENSE model evaluation  |  Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000007911 00000 n 
+0000008047 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+11474
+%%EOF

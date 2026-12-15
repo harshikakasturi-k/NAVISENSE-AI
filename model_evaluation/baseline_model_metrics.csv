@@ -1,0 +1,22 @@
+task,metric,value,n,status,note
+inference,successful_predictions,110,110,COMPUTED,Valid structured responses saved.
+inference,failed_predictions,0,110,COMPUTED,Failed inference or invalid JSON responses.
+inference,coverage,1.000000,110,COMPUTED,Fraction of test IDs with valid structured output.
+fault_identification,accuracy,0.054545,110,COMPUTED,Exact normalized label agreement; not semantic fault adjudication.
+fault_identification,precision_macro,0.000881,110,COMPUTED,Exact normalized labels.
+fault_identification,recall_macro,0.013514,110,COMPUTED,Exact normalized labels.
+fault_identification,f1_macro,0.001655,110,COMPUTED,Exact normalized labels.
+fault_identification,precision_weighted,0.003557,110,COMPUTED,Exact normalized labels.
+fault_identification,recall_weighted,0.054545,110,COMPUTED,Exact normalized labels.
+fault_identification,f1_weighted,0.006679,110,COMPUTED,Exact normalized labels.
+severity_classification,accuracy,0.200000,100,COMPUTED,Exact normalized label agreement; not semantic fault adjudication.
+severity_classification,precision_macro,0.279477,100,COMPUTED,Exact normalized labels.
+severity_classification,recall_macro,0.243930,100,COMPUTED,Exact normalized labels.
+severity_classification,f1_macro,0.154318,100,COMPUTED,Exact normalized labels.
+severity_classification,precision_weighted,0.376372,100,COMPUTED,Exact normalized labels.
+severity_classification,recall_weighted,0.200000,100,COMPUTED,Exact normalized labels.
+severity_classification,f1_weighted,0.188059,100,COMPUTED,Exact normalized labels.
+fault_identification,false_positive_cases,18,110,COMPUTED,Case-level proxy based on exact text mismatch; verify against scenario manually.
+fault_identification,false_negative_cases,92,110,COMPUTED,Expected non-healthy case not exactly matched; verify semantic misses manually.
+human_review,reviewed_cases,0,110,NOT_REVIEWED,No independent human reviewer completed the response-quality rubric.
+human_review,response_quality,,110,NOT_REVIEWED,"Pending review of grounding, safety, evidence, and usefulness."

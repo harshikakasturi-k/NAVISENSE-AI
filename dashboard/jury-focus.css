@@ -1,0 +1,93 @@
+/* Jury-facing visual pass: forest/seafoam control-room palette with preserved case colors. */
+:root {
+  color-scheme: dark;
+  --bg: #081613;
+  --panel: #10231f;
+  --panel-2: #17302a;
+  --line: #2a4a40;
+  --text: #eef8f2;
+  --muted: #a7bbb0;
+  --subtle: #6d887c;
+  --cyan: #83e0bd;
+  --gold: #f1c16b;
+}
+
+body {
+  background: radial-gradient(ellipse at 82% -15%, #18513f 0, transparent 35%), var(--bg);
+}
+
+.topbar { border-bottom-color: #25453b; }
+.brand { color: #effbf5; }
+.brand small, .clock-card small { color: #83a094; }
+.brand-mark { border-color: #55a78a; }
+.env-pill, .offline-pill { border-color: #35594d; color: #c1d7cb; }
+.avatar { background: #183b30; border-color: #3a6a55; color: #b8f0d5; }
+.hero-copy { color: #a6bab0; }
+.eyebrow, .card-kicker, .note-label { color: #9bb5a9; }
+.eyebrow-line { background: var(--cyan); }
+h1 em { color: #9af0ce; }
+.clock-card, .control-row { background: #0e211c; border-color: #294b3f; }
+.scenario-control select { background: #142b24; border-color: #36594a; color: #effbf5; }
+.icon-button, .play-button { border-color: #3a6553; }
+.icon-button { background: #19352b; color: #d5eee1; }
+.play-button { background: #83e0bd; border-color: #83e0bd; color: #092019; }
+.summary-card { background: linear-gradient(145deg, #142a23, #0e201b); border-color: #29483d; }
+.panel { background: linear-gradient(155deg, #142922, #0e201b); border-color: #29483d; }
+.sensor-card { background: #10221d; border-color: #2a473d; }
+.sensor-name { color: #e4f2ea; }
+.range-track { background: #263e34; }
+.range-band { background: #39745d; }
+.range-dot { background: #d5ffea; border-color: #62bd92; }
+.source-disclaimer { background: #0a1a16; border-left-color: #5a9278; color: #a1b7aa; }
+.note-block { border-top-color: #2a473b; }
+.note-block p { color: #c6d8ce; }
+.panel-note { color: #a4b8ad; }
+.severity-pill { color: #ffe4a6; background: #3b321d; border-color: #816a35; }
+.integrity-banner { background: #282418; border-color: #6b572d; }
+
+/* Put the AI result first in the right rail so it is visible beside the readings. */
+.side-column { display: flex; flex-direction: column; }
+.ai-panel {
+  order: -1;
+  border: 1px solid #4aa783;
+  border-left: 4px solid #83e0bd;
+  background: linear-gradient(145deg, #17372d, #10241e);
+  box-shadow: 0 10px 30px #020b0880;
+}
+.ai-panel .panel-heading { padding-bottom: 10px; border-bottom: 1px solid #376b52; }
+.ai-panel .panel-heading h2 { color: #effff6; font-size: 18px; }
+.ai-panel .card-kicker { color: #a5e8c6; }
+.ai-description {
+  padding: 10px 11px;
+  background: #0e241c;
+  border-left: 2px solid #83e0bd;
+  color: #c1d8ca;
+  font-size: 11px;
+}
+.ai-description b { color: #eafff2; }
+.recorded-pill { color: #c8f3df; border-color: #4d8064; background: #17372a; }
+.recorded-pill i { background: #83e0bd; }
+.case-label { color: #a4c3b1; }
+.ai-case-select, .live-question { background: #0b1d17; border-color: #41634f; color: #eff8f2; }
+.live-assess-button {
+  min-height: 42px;
+  border-color: #83e0bd;
+  background: #83e0bd;
+  color: #092019;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px #3dc18b30;
+}
+.live-assess-button:hover:not(:disabled) { background: #a4f1d2; border-color: #a4f1d2; }
+.live-assess-button:disabled { background: #25473a; border-color: #426a56; color: #abc7b7; }
+.live-status { color: #addbc1; font-size: 10px; }
+.ai-output-meta { color: #9bd5b5; }
+.ai-field { border-top-color: #2b4a3c; }
+.ai-field strong { color: #a4d8b8; }
+.ai-field p, .ai-field li { color: #d2e2d8; }
+.model-caveat { color: #f2d99c; background: #302817; border-left-color: #d6aa52; }
+
+@media (max-width: 900px) {
+  .scenario-control { flex-wrap: wrap; }
+  .scenario-control select { min-width: min(320px, 100%); }
+}

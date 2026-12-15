@@ -1,0 +1,33 @@
+NAVISENSE MEMBER 4 - MODEL DEVELOPMENT AND EVALUATION
+Status date: 2026-12-12
+
+EXECUTIVE SUMMARY
+The requested hackathon fine-tuning run completed: Qwen3.5-4B 4-bit MLX-VLM LoRA SFT, 200 iterations. The 110-case adapter inference pass completed with 84 valid structured outputs on the first pass. Label-free retries recovered 21 cases, resulting in 105/110 valid responses (95.45% coverage); five remain invalid. On valid outputs, exact normalized fault-label agreement was 0/105 and severity agreement was 2/96 (2.08%). These are strict string-match metrics, not semantic engineering judgments. They are worse than the baseline's 6/110 fault exact matches (5.45%) and 20/100 severity exact matches (20.00%). The fine-tuned adapter did not improve these benchmark scores and should not replace the baseline.
+
+DATA AND SPLIT
+Source datasets are synthetic. The curated 260-row training export was split by coarse machinery family because explicit asset provenance identifiers were unavailable: 209 training and 51 validation examples, seed 42. Alternate CSV/JSONL exports were audited as related exports rather than independent records. The untouched 110-case test file was separated into label-free inputs and private expected labels. Test inputs and labels were not loaded in adapter training or inference. The same test set was evaluated for the baseline before fine-tuning, so the later adapter comparison is post hoc and is not an independent blind estimate of development performance.
+
+FINE-TUNING RUN
+Base model: mlx-community/Qwen3.5-4B-MLX-4bit; 4-bit Apple Silicon model. Training used MLX-VLM LoRA SFT, rank 8, alpha 16, batch size 1, gradient accumulation 4, learning rate 1e-5, maximum sequence length 1024, seed 42, and 200 iterations. The train/validation target JSON was mechanically structured from the supplied synthetic output narratives. These targets were not human-reviewed. The source set contained no severity labels, so the generated severity targets were all undetermined. Final reported training loss was 0.11617; validation loss decreased from 2.6956 at the first validation point to 0.12147 at the final point, with final validation token accuracy 0.96740. These language-model loss metrics measure next-token fit to the generated targets, not diagnostic accuracy. Adapter and checkpoints are in checkpoints/qwen3.5-4b-mlx-lora; the exact command, settings, and full log are in reports/mlx_lora_run.json and reports/mlx_lora_training.log.
+
+BLIND INFERENCE
+Adapter inference used only test_id, input_sensor_data, and question from prepared/test_inputs_blind.csv. Expected answers, fault labels, severity labels, and evaluation criteria were not loaded into the model process. Temperature was 0. The inference JSON allowlist and zero-token reasoning budget were used to produce structured responses. The initial pass yielded 84/110 valid JSON responses. Retries were run only on malformed IDs, with concise output constraints and a final higher-token pass; they recovered 21 and left 5 malformed. The final file contains a row for all 110 test IDs. Metadata is in reports/inference_lora_run.json and the retry run metadata files.
+
+BASELINE RESULTS
+Structured response coverage: 110/110 (100%). Fault exact normalized accuracy 5.45%; macro F1 0.0017; weighted F1 0.0067 (n=110). Case-level exact-mismatch proxies: 18 false-positive cases and 92 false-negative cases. Severity exact normalized accuracy 20.00%; macro F1 0.1543; weighted F1 0.1881 (n=100); 10 compound-severity cases excluded. These string metrics can label semantically plausible paraphrases as errors and are not human-adjudicated.
+
+FINE-TUNED ADAPTER RESULTS
+Structured response coverage: 105/110 (95.45%); five outputs remained invalid after targeted retries. Fault exact normalized accuracy, precision, recall, and F1 were all 0.00% among 105 valid outputs (n=105). Severity exact normalized accuracy was 2.08%, macro F1 0.0068, weighted F1 0.0009 (n=96); nine compound-severity rows were excluded. All 105 valid responses returned severity `undetermined`, consistent with the lack of source severity labels and showing that the adapter did not learn a usable severity classifier. Case-level exact-mismatch proxies were 83 false-positive and 93 false-negative cases among valid outputs. Five failed outputs are excluded from task metrics; coverage must be considered alongside these scores. See evaluation_metrics_lora.csv, confusion_matrix_lora.png, error_cases_lora.csv, and predictions_110_lora.csv.
+
+COMPARISON AND INTERPRETATION
+The adapter's exact-label scores are lower than the baseline on both tasks, and its valid-output coverage is lower. It is not suitable for use as a machinery fault classifier based on this result. The 200-step run learned to reproduce mechanically structured narrative targets, while those target phrases did not align with the test label taxonomy under exact matching. Severity learning was especially unsupported because the training source had no severity labels. Semantic human review could revise the apparent fault mismatch count, but it cannot turn this evaluation into independent engineering validation.
+
+HUMAN REVIEW AND ENGINEERING VALIDATION
+Human-reviewed response quality: 0 cases. No marine-engineer or OEM review was completed. Human review is still needed for evidence grounding, fault equivalence, severity, safe actions, and the five malformed outputs (T019, T039, T061, T072, T075). Sensor ranges, trip points, fault signatures, and recommended actions require validation against OEM documentation and approved shipboard procedures.
+
+LIMITATIONS
+All provided datasets are synthetic and do not represent measured fleet performance. The training set has only 260 related examples, with 209 used for optimization and 51 for validation. Grouping used coarse subsystem families rather than verified asset provenance. Fine-tuning targets were mechanically generated and unaudited. The validation set is small and shares the same synthetic source process. The held-out test set was already inspected in the baseline evaluation, making this later comparison post hoc. Metrics are exact-string proxies, not semantic or operational safety scores. No evidence here establishes engineering correctness, fleet generalization, or safe deployment. The baseline had better exact-match scores, but it too remains unvalidated.
+
+MODEL CARD
+Qwen3.5-4B model family: https://huggingface.co/Qwen/Qwen3.5-4B
+MLX 4-bit base checkpoint: https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit

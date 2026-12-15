@@ -1,0 +1,30 @@
+{
+  "source_file": "source/01_training_data/navisense_final_260.jsonl",
+  "source_sha256": "66d939f06175a859bef3135be0c70081c8bf26da8a3e97b0189aa8668361fcf9",
+  "seed": 42,
+  "validation_fraction_target": 0.2,
+  "train_rows": 209,
+  "validation_rows": 51,
+  "train_asset_families": [
+    "engine_or_other",
+    "generator",
+    "lubrication",
+    "shaft_or_transmission"
+  ],
+  "validation_asset_families": [
+    "cooling",
+    "pump"
+  ],
+  "train_scenario_provenance": 209,
+  "validation_scenario_provenance": 51,
+  "scenario_provenance_overlap": 0,
+  "asset_family_overlap": 0,
+  "test_rows": 110,
+  "test_inference_columns": [
+    "test_id",
+    "input_sensor_data",
+    "question"
+  ],
+  "test_label_columns_separated": true,
+  "note": "Asset family is an inferred coarse proxy; explicit asset identifiers are absent."
+}

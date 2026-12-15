@@ -1,0 +1,22 @@
+task,metric,value,n,status,note
+inference,successful_predictions,105,110,COMPUTED,Valid structured responses saved.
+inference,failed_predictions,5,110,COMPUTED,Failed inference or invalid JSON responses.
+inference,coverage,0.954545,110,COMPUTED,Fraction of test IDs with valid structured output.
+fault_identification,accuracy,0.000000,105,COMPUTED,Exact normalized label agreement; not semantic fault adjudication.
+fault_identification,precision_macro,0.000000,105,COMPUTED,Exact normalized labels.
+fault_identification,recall_macro,0.000000,105,COMPUTED,Exact normalized labels.
+fault_identification,f1_macro,0.000000,105,COMPUTED,Exact normalized labels.
+fault_identification,precision_weighted,0.000000,105,COMPUTED,Exact normalized labels.
+fault_identification,recall_weighted,0.000000,105,COMPUTED,Exact normalized labels.
+fault_identification,f1_weighted,0.000000,105,COMPUTED,Exact normalized labels.
+severity_classification,accuracy,0.020833,96,COMPUTED,Exact normalized label agreement; not semantic fault adjudication.
+severity_classification,precision_macro,0.003472,96,COMPUTED,Exact normalized labels.
+severity_classification,recall_macro,0.166667,96,COMPUTED,Exact normalized labels.
+severity_classification,f1_macro,0.006803,96,COMPUTED,Exact normalized labels.
+severity_classification,precision_weighted,0.000434,96,COMPUTED,Exact normalized labels.
+severity_classification,recall_weighted,0.020833,96,COMPUTED,Exact normalized labels.
+severity_classification,f1_weighted,0.000850,96,COMPUTED,Exact normalized labels.
+fault_identification,false_positive_cases,83,105,COMPUTED,Case-level proxy based on exact text mismatch; verify against scenario manually.
+fault_identification,false_negative_cases,93,105,COMPUTED,Expected non-healthy case not exactly matched; verify semantic misses manually.
+human_review,reviewed_cases,0,105,NOT_REVIEWED,No independent human reviewer completed the response-quality rubric.
+human_review,response_quality,,105,NOT_REVIEWED,"Pending review of grounding, safety, evidence, and usefulness."
